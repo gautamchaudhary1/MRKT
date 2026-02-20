@@ -1,0 +1,209 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.pageTitle {
+  font-family: var(--font-head);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 36px;
+}
+
+/* ── Layout ── */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 780px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* ── Cart Item ── */
+.items { display: flex; flex-direction: column; gap: 12px; }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: border-color var(--transition);
+}
+.item:hover { border-color: #333; }
+
+.itemEmoji {
+  font-size: 2.4rem;
+  width: 60px;
+  height: 60px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.itemInfo { flex: 1; min-width: 0; }
+.itemCategory {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 3px;
+}
+.itemName {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.itemUnitPrice { font-size: 0.78rem; color: var(--muted); margin-top: 3px; display: block; }
+
+/* Qty control */
+.qtyControl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+}
+.qtyBtn {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--muted);
+  width: 22px;
+  text-align: center;
+  transition: color var(--transition);
+}
+.qtyBtn:hover { color: var(--text); }
+.qty {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Right */
+.itemRight { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.itemTotal {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.removeBtn {
+  font-size: 0.7rem;
+  color: #444;
+  transition: color var(--transition);
+  padding: 2px;
+}
+.removeBtn:hover { color: var(--accent2); }
+
+/* ── Summary ── */
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+  position: sticky;
+  top: 80px;
+}
+
+.summaryTitle {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.summaryLines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.free { color: #2ecc71; font-weight: 600; }
+
+.summaryTotal {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.checkoutBtn {
+  width: 100%;
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 15px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #000;
+  transition: background var(--transition), transform var(--transition);
+}
+.checkoutBtn:hover:not(:disabled) { background: #d4e83e; transform: scale(1.01); }
+.checkoutBtn:disabled { cursor: not-allowed; }
+.checkoutBtn.success  { background: #2ecc71; color: #fff; }
+
+.secureNote {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #444;
+  margin-top: 12px;
+}
+
+/* ── Empty state ── */
+.empty {
+  text-align: center;
+  padding: 120px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.emptyIcon { font-size: 4rem; }
+.empty h2  { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; }
+.empty p   { color: var(--muted); }
+
+.shopBtn {
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #000;
+  margin-top: 8px;
+  transition: background var(--transition);
+}
+.shopBtn:hover { background: #d4e83e; }
